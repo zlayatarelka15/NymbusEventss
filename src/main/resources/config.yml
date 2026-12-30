@@ -1,0 +1,82 @@
+world: world
+center-x: 0
+center-z: 0
+radius: 2000
+# пауза между ивентами в минутах (Дьявол и Разлом по очереди), 0 = выкл
+interval-minutes: 45
+min-players: 2
+duration-minutes: 8
+# сколько раз один игрок может взять каждый контракт за ивент
+per-player: 3
+hint-seconds: 60
+# за сколько секунд до конца показать точные координаты
+exact-seconds: 120
+explosion-power: 3.0
+
+# что выпадает за сделку: тип:вес (сумма 100, то есть вес = процент)
+loot:
+  - "sphere:1"
+  - "talisman:1"
+  - "tnt:12"
+  - "pickaxe:3"
+  - "netherite_armor:3"
+  - "diamond_armor:5"
+  - "sword:3"
+  - "diamonds:7"
+  - "apples:7"
+  - "totem:3"
+  - "elytra:2"
+  - "shulker:3"
+  - "explosion:15"
+  - "curse:13"
+  - "trash:12"
+  - "levitation:5"
+  - "poison:5"
+
+# currency: money (Vault) или diamonds; stock - сделок на всех, лимит на игрока в per-player
+deals:
+  money:
+    name: "&6Контракт за деньги"
+    icon: GOLD_INGOT
+    currency: money
+    price: 150000
+    stock: 6
+  diamonds:
+    name: "&bКонтракт за алмазы"
+    icon: DIAMOND
+    currency: diamonds
+    price: 128
+    stock: 6
+
+# ивент «Красная Звезда»
+star:
+  shield-hits: 3   # взрывов на один вагон
+  big-online: 20   # с такого онлайна нужно 3 шестерёнки вместо 2
+  coins: 10000     # всем в 30 блоках от локомотива
+  wagon-relic-chance: 1   # % на сферу и отдельно на талисман в каждом вагоне
+  finale-relic-chance: 1  # % то же самое в финале
+  # шансы выпадения в %, 100 = всегда, 0 = никогда
+  chances:
+    ce-level-two: 15  # шанс, что книга будет II уровня (где он есть)
+    wagon:            # каждый вагон (шестерёнка всегда 100%)
+      ce-book: 2      # случайная книга с кастом чаром
+      totem: 35
+      diamonds: 80    # 24 алмаза
+      netherite: 40   # 2 слитка
+      apples: 60      # 8 яблок
+      exp: 90         # 32 бутылька
+      potion: 55      # сила и скорость бросаются отдельно
+    finale:
+      ce-book: 10     # одна случайная книга с кастом чаром
+      armor-set: 5    # весь комплект одним броском
+      sword: 5
+      axe: 5
+      pickaxe: 10
+      netherite: 35   # на каждый из 12 слитков
+      diamonds: 60    # на каждую из 8 пачек по 16
+      totem: 35       # на каждый из 6
+      apples: 60      # на каждую из 8 пачек по 4
+      shulker: 35     # на каждый из 3
+      freeze: 50      # пачка из 3 снежков
+      popper: 50      # пачка из 2 хлопушек
+  commands: []     # например выдача ключа кейса, %player% = ник

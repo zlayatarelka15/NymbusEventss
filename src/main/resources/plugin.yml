@@ -1,0 +1,13 @@
+name: NymbusEvent
+version: '5.3'
+main: me.nymbus.devil.DevilPlugin
+api-version: '1.21'
+softdepend: [Vault, CustomTnt, NymbusRelics, RiftRain, CustomEnchants]
+commands:
+  event:
+    description: Ивенты сервера
+    aliases: [ивент]
+    usage: "/event [start <devil|rift|star|siege>|stop|tp|reload]"
+permissions:
+  nymbusevent.admin:
+    default: op

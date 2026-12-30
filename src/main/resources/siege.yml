@@ -1,0 +1,56 @@
+# положить в src/main/resources/siege.yml (перечитывается при каждом старте)
+center: {world: world, x: 500, z: 500}   # для запуска из консоли; игрок строит арену на себе
+schedule:
+  enabled: true
+  day: SATURDAY       # MONDAY ... SUNDAY
+  time: "19:00"       # обязательно в кавычках
+  timezone: ""        # пусто = время сервера, или например "Europe/Kyiv"
+  window-minutes: 30  # сколько ждать игроков после назначенного времени
+  min-players: 1
+max-minutes: 60
+escape-seconds: 300
+tower-hp: 100
+gate-hp: 100
+hit-radius: 6
+tnt-damage:
+  default: 5        # обычный TNT
+  power1: 12        # Mini TNT
+  power2: 22        # Medium TNT
+  power3: 75        # Mega TNT
+  frost: 15
+  liquidcleaner: 5
+  unknown: 10       # новые ID из tntconfig.yml
+yard: {mobs: 20, veins: 8, vein-regen-seconds: 30, max-seconds: 420}
+boss:
+  hp: 1000
+  scale: 1.6
+  damage: 14
+  blast-seconds: 8
+  blast-damage: 8
+  shield-seconds: 12
+  guards: 4
+  exp: 500
+
+base-loot:            # "MATERIAL мин макс"
+  tower: ["DIAMOND 6 12", "GOLDEN_APPLE 3 6", "TNT 8 16", "EXPERIENCE_BOTTLE 16 32"]
+  vein: ["DIAMOND 1 3", "EMERALD 2 6"]
+  boss: ["NETHERITE_INGOT 2 5", "TOTEM_OF_UNDYING 1 2", "ENCHANTED_GOLDEN_APPLE 1 2"]
+  treasury: ["DIAMOND 8 20", "NETHERITE_SCRAP 1 4", "GOLDEN_APPLE 4 8", "ENDER_PEARL 4 12"]
+
+# шансы в %; treasury бросается на каждый из 5 сундуков и ещё раз на выброс
+chances:
+  tower:    {sphere: 2, talisman: 3, enchant: 6, tnt: 10, trap: 8}
+  treasury: {sphere: 2, talisman: 2, enchant: 4, tnt: 6,  trap: 5}
+  boss:     {sphere: 5, talisman: 6, enchant: 10, tnt: 10, trap: 10}
+  top1:     {sphere: 10, talisman: 10, enchant: 10, tnt: 10, trap: 10}
+  top2:     {sphere: 6, talisman: 7, enchant: 8, tnt: 10, trap: 8}
+  top3:     {sphere: 3, talisman: 4, enchant: 5, tnt: 8,  trap: 5}
+enchant-level-two: 15
+
+# плагина трапок среди файлов не было — впиши его команды, например "trap give %player% 1"
+trap-commands: []
+
+rewards:
+  "1": ["eco give %player% 500000", "give %player% netherite_ingot 4"]
+  "2": ["eco give %player% 300000", "give %player% netherite_ingot 2"]
+  "3": ["eco give %player% 150000", "give %player% diamond 32"]
